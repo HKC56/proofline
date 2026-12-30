@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A local-first workspace for collecting evidence and reviewing AI-generated drafts by hand.">
+<title>Proofline — Read between the lines.</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="masthead"><div class="mast-inner">
+<a class="brand" href="#" aria-label="Proofline home"><svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#29332d"/><path d="M13 15h16a7 7 0 0 1 0 14H13v-14Zm0 7h16M13 29v7M22 36h13" fill="none" stroke="#f4efe4" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="12" r="4" fill="#ed755c"/></svg><span>proofline<span class="brand-dot">.</span></span></a>
+<div class="mast-nav"><span class="edition">A field guide for better answers</span><span class="mast-divider"></span><span class="local"><i></i> Local workspace</span></div>
+<div class="head-actions"><button id="export-json" class="text-button" title="Export full workspace as JSON">Backup</button><button id="import-json" class="secondary">Import</button><button id="export-report" class="primary"><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 12v5h14v-5"/></svg> Export review</button></div>
+</div></header>
+<main class="shell">
+<section class="intro"><div class="intro-copy"><div class="eyebrow"><span class="issue">ISSUE 01</span><span> / EVIDENCE WORKSPACE</span></div><h1>Good answers.<br><em>Better evidence.</em></h1><p>Turn an AI draft into a human review trail. Every claim deserves a closer look.</p></div>
+<div id="summary" class="summary" role="region" aria-label="Review metrics"></div></section>
+<div class="notice"><span><b>Human in the loop.</b> Proofline organizes evidence; it does not check facts or fetch sources.</span><button class="subtle" id="sample-reset">Load sample</button></div>
+<section class="workspace">
+<aside class="draft panel" aria-label="Draft editor"><div class="panel-top"><span class="step">01 / DRAFT</span><span class="mini-mark">✳</span></div>
+<label for="workspace-title" class="field-label">Workspace title</label><input id="workspace-title" class="title-input" maxlength="200" placeholder="Untitled review">
+<label for="draft-text" class="field-label draft-label">Source text <span class="tiny-muted" id="draft-count">0 characters</span></label><textarea id="draft-text" maxlength="100000" spellcheck="true" placeholder="Paste your draft here…"></textarea>
+<div class="draft-helper"><span id="draft-candidates">0 candidates</span><span>Candidate extraction is approximate.</span></div>
+<button class="primary full" id="extract">Extract candidates <span aria-hidden="true">↗</span></button><p class="help">Appends unique candidates without overwriting existing reviews. Edit or add claims manually.</p>
+<button class="subtle new-workspace" id="new-workspace">+ New empty workspace</button>
+<div class="draft-foot"><span class="stamp">PRIVATE<br>BY DESIGN</span><p>Saved to this browser.<br>Back up before clearing storage.</p></div>
+</aside>
+<section class="claim-area panel" aria-label="Claim review queue"><div class="panel-top"><span class="step">02 / CLAIMS</span><span id="claim-count" class="counter">00</span></div><div class="claim-head"><h2>Review queue</h2><p>Choose a claim to examine, edit, or attach evidence.</p></div>
+<div class="searchbar"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.6"/><path d="m13 13 4.6 4.6"/></svg><input id="search" type="search" placeholder="Find a claim…" aria-label="Find a claim"><button id="clear-search" aria-label="Clear search" class="tiny-button">×</button></div>
+<div class="filters" role="group" aria-label="Filter claims"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="unreviewed">To review</button><button class="filter" data-filter="verified">Verified</button><button class="filter" data-filter="issues">Issues</button></div>
+<div id="claim-list" class="claim-list"></div>
+<form id="claim-form" class="claim-form"><label for="new-claim" class="field-label">Add a claim manually</label><div><input id="new-claim" maxlength="4000" placeholder="Write one claim…" required><button class="secondary" type="submit">Add +</button></div></form>
+</section>
+<aside class="inspector panel" aria-label="Selected claim review"><div class="panel-top"><span class="step">03 / REVIEW</span><span class="mini-mark red">●</span></div><div id="review-panel"></div></aside>
+</section>
+<footer><span>PROOFLINE / 01</span><span>Read carefully. Verify independently.</span><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Back to top ↑</a></footer>
+</main>
+<div id="toast" role="status" aria-live="polite" class="toast" hidden></div>
+<input id="import-file" type="file" accept="application/json,.json" hidden>
+<script src="engine.js"></script><script src="app.js"></script>
+</body></html>

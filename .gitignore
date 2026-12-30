@@ -1,0 +1,6 @@
+node_modules/
+Proofline.html
+.DS_Store
+*.log
+proofline-backup.json
+proofline-human-review.txt
