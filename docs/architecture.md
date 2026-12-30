@@ -22,4 +22,4 @@ Review coverage = non-unreviewed claims / all claims; evidence coverage = claims
 
 ## Design
 
-An original editorial visual system: off-white paper, charcoal masthead, moss and coral accents, oversized serif headings, numbered worksheet panels, compact evidence states. The design balances the compact clarity and color-coded grouping of modern dashboard references, without reproducing a third-party layout or asset.
+An original editorial visual system: pale butter paper, near-black editorial ink, rich brick and vermilion accents, and semantic green reserved for verified review states, oversized serif headings, numbered worksheet panels, compact evidence states. The design balances the compact clarity and color-coded grouping of modern dashboard references, without reproducing a third-party layout or asset.
